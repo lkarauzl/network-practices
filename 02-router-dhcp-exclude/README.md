@@ -21,4 +21,4 @@ Configure a single Cisco router (`DHCP Server`) to act as the default gateway an
 ## Verification
 - Set PC1, PC2, and PC3 to **DHCP** mode and verified each received its exact target IP address and gateway.
 - Confirmed full connectivity by running successful `ping` tests between all PCs across different subnets.
-```[cite: 3]
+
