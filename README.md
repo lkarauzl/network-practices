@@ -1,0 +1,22 @@
+# Network Practices (Cisco Packet Tracer Labs)
+
+This repository contains network topologies, routing/switching configurations, and security (ACL) labs built with Cisco Packet Tracer.
+
+## Table of Contents
+
+| # | Lab / Topic | Technologies Used | Directory |
+| :-: | :--- | :--- | :--- |
+| 01 | **VLAN, DHCP & Web Security** | VLAN, Trunk, Router-on-a-Stick (`dot1Q`), DHCP Pool, HTTP Server, Extended ACL | [01-vlan-dhcp-acl](./01-vlan-dhcp-acl) |
+| 02 | **Multi-Subnet DHCP Server** | Multi-Subnet Router, DHCP Scope, `excluded-address`, Inter-Network Routing | [02-router-dhcp-exclude](./02-router-dhcp-exclude) |
+| 03 | *(Next Lab)* | *Coming soon...* | - |
+
+## Repository Structure
+
+Each lab directory includes:
+- `topology.pkt` — Cisco Packet Tracer project file
+- `topology.png` — Screenshot of the network topology
+- `README.md` — Lab objectives, IP addressing table, and CLI configuration summary
+
+## Tools Used
+- **Simulation:** Cisco Packet Tracer
+- **Devices:** Cisco IOS Router & Switch (CLI configuration)
