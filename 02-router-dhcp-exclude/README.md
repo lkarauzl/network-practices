@@ -8,9 +8,9 @@ Configure a single Cisco router (`DHCP Server`) to act as the default gateway an
 ## Interface & IP Plan
 | Device / Network | Router Interface (Gateway) | Network Address | Excluded Range | Assigned PC IP |
 | :--- | :---: | :--- | :--- | :--- |
-| PC1 Network | `GigabitEthernet1/0` | `<NETWORK_1>` | `<START_IP> - <END_IP>` | `<PC1_IP>` |
-| PC2 Network | `GigabitEthernet2/0` | `<NETWORK_2>` | `<START_IP> - <END_IP>` | `<PC2_IP>` |
-| PC3 Network | `GigabitEthernet3/0` | `<NETWORK_3>` | `<START_IP> - <END_IP>` | `<PC3_IP>` |
+| PC1 Network | `GigabitEthernet1/0` | `10.0.0.0/24` | `10.0.0.1 - 10.0.0.48` | `10.0.0.49` |
+| PC2 Network | `GigabitEthernet2/0` | `172.16.0.0/24` | `172.16.0.1 - 172.16.0.28` | `172.16.0.29` |
+| PC3 Network | `GigabitEthernet3/0` | `192.168.168.0/24` | `192.168.168.1 - 192.168.168.50` | `192.168.168.51` |
 
 ## Configuration Summary
 - **Router Interfaces:** Configured IP addresses on `Gig1/0`, `Gig2/0`, and `Gig3/0` as the default gateways for PC1, PC2, and PC3 respectively, and enabled all interfaces (`no shutdown`).
