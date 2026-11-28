@@ -11,6 +11,10 @@ This repository contains network topologies, routing/switching configurations, a
 | 03 | **Inter-Network Static Routing** | Static Routing (`ip route`), `/30` Transit Links, 3-Router Topology | [03-static-routing](./03-static-routing) |
 | 04 | **IPv6 Static Routing** | `ipv6 unicast-routing`, IPv6 `/64` Addressing, `ipv6 route`, 3-Router Topology | [04-ipv6-static-routing](./04-ipv6-static-routing) |
 | 05 | *(Next Lab)* | *Coming soon...* | - |
+<<<<<<< Updated upstream
+=======
+
+>>>>>>> Stashed changes
 
 ## Repository Structure
 
