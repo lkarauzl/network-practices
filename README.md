@@ -10,7 +10,8 @@ This repository contains network topologies, routing/switching configurations, a
 | 02 | **Multi-Subnet DHCP Server** | Multi-Subnet Router, DHCP Scope, `excluded-address`, Inter-Network Routing | [02-router-dhcp-exclude](./02-router-dhcp-exclude) |
 | 03 | **Inter-Network Static Routing** | Static Routing (`ip route`), `/30` Transit Links, 3-Router Topology | [03-static-routing](./03-static-routing) |
 | 04 | **IPv6 Static Routing** | `ipv6 unicast-routing`, IPv6 `/64` Addressing, `ipv6 route`, 3-Router Topology | [04-ipv6-static-routing](./04-ipv6-static-routing) |
-| 05 | *(Next Lab)* | *Coming soon...* | - |
+| 05 | **Multi-Site Router-on-a-Stick & DHCP** | VLANs (`110-140`), 802.1Q Trunk, Dual Router-on-a-Stick, DHCP Scopes, Inter-Router Routing | [05-roas-dhcp-static-routing](./05-roas-dhcp-static-routing) |
+| 06 | *(Next Lab)* | *Coming soon...* | - |
 ## Repository Structure
 
 Each lab directory includes:
