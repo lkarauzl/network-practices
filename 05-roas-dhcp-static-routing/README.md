@@ -8,14 +8,14 @@ Configure two separate sites connected via a router-to-router link (`R1` ↔ `R2
 ## Network & VLAN Plan
 
 ### Site 1 (R1 & SW1)
-| Host | VLAN ID | Switch Port | Router Subinterface | Network Address | Default Gateway |
+| Host / Link | VLAN ID | Switch Port | Router Subinterface | Network Address | Default Gateway |
 | :--- | :---: | :---: | :---: | :--- | :--- |
 | PC1 | `110` | `Fa0/1` (Access) | `Gig0/0/0.110` | `<VLAN110_NET>` | `<VLAN110_GW>` |
 | PC2 | `120` | `Fa0/2` (Access) | `Gig0/0/0.120` | `<VLAN120_NET>` | `<VLAN120_GW>` |
 | Uplink (`SW1` ↔ `R1`) | `110, 120` | `Gig0/1` (Trunk) | `Gig0/0/0` | - | - |
 
 ### Site 2 (R2 & SW2)
-| Host | VLAN ID | Switch Port | Router Subinterface | Network Address | Default Gateway |
+| Host / Link | VLAN ID | Switch Port | Router Subinterface | Network Address | Default Gateway |
 | :--- | :---: | :---: | :---: | :--- | :--- |
 | PC3 | `130` | `Fa0/1` (Access) | `Gig0/0/0.130` | `<VLAN130_NET>` | `<VLAN130_GW>` |
 | PC4 | `140` | `Fa0/2` (Access) | `Gig0/0/0.140` | `<VLAN140_NET>` | `<VLAN140_GW>` |
@@ -26,16 +26,92 @@ Configure two separate sites connected via a router-to-router link (`R1` ↔ `R2
 | :--- | :---: | :---: | :--- |
 | `R1` ↔ `R2` | `Gig0/0/1` | `Gig0/0/1` | `<R1_R2_NET>` |
 
-## Configuration Summary
-- **Switches (`SW1` & `SW2`):**
-  - Created VLANs `110` and `120` on `SW1`, and VLANs `130` and `140` on `SW2`.
-  - Assigned host ports (`Fa0/1`, `Fa0/2`) to their respective VLANs in `access` mode and configured `Gig0/1` uplinks in `trunk` mode.
-- **Routers (`R1` & `R2`):**
-  - Configured Router-on-a-Stick subinterfaces (`Gig0/0/0.110`, `Gig0/0/0.120` on `R1`; `Gig0/0/0.130`, `Gig0/0/0.140` on `R2`) with `encapsulation dot1Q`.
-  - Created `ip dhcp pool` scopes and `ip dhcp excluded-address` entries on both routers for all four VLANs.
-  - Configured the `Gig0/0/1` transit link and routing between `R1` and `R2` so all remote VLANs can communicate.
+## CLI Configuration
+
+### Switch Configuration (`SW1` — Site 1)
+```
+enable
+configure terminal
+
+! 1. Create VLANs
+vlan 110
+exit
+vlan 120
+exit
+
+! 2. Assign Access Ports
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 110
+exit
+
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 120
+exit
+
+! 3. Configure Trunk Uplink to R1
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 110,120
+exit
+
+end
+write memory
+```
+*(Note: `SW2` uses the exact same flow with VLAN `130` on `Fa0/1` and VLAN `140` on `Fa0/2`.)*
+
+### Router Configuration (`R1` — Site 1)
+```
+enable
+configure terminal
+
+! 1. Enable physical port & configure Router-on-a-Stick subinterfaces
+interface GigabitEthernet0/0/0
+ no shutdown
+exit
+
+interface GigabitEthernet0/0/0.110
+ encapsulation dot1Q 110
+ ip address <VLAN110_GW> <MASK>
+exit
+
+interface GigabitEthernet0/0/0.120
+ encapsulation dot1Q 120
+ ip address <VLAN120_GW> <MASK>
+exit
+
+! 2. Configure inter-router transit link to R2
+interface GigabitEthernet0/0/1
+ ip address <R1_TRANSIT_IP> <TRANSIT_MASK>
+ no shutdown
+exit
+
+! 3. Configure DHCP exclusions and pools for VLAN 110 & 120
+ip dhcp excluded-address <VLAN110_GW>
+ip dhcp excluded-address <VLAN120_GW>
+
+ip dhcp pool VLAN110_POOL
+ network <VLAN110_NET> <MASK>
+ default-router <VLAN110_GW>
+exit
+
+ip dhcp pool VLAN120_POOL
+ network <VLAN120_NET> <MASK>
+ default-router <VLAN120_GW>
+exit
+
+! 4. Add static routes to Site 2 VLANs (via R2)
+ip route <VLAN130_NET> <MASK> <R2_TRANSIT_IP>
+ip route <VLAN140_NET> <MASK> <R2_TRANSIT_IP>
+
+end
+write memory
+```
+*(Note: `R2` follows the exact same flow for VLAN `130` & `140`, with static routes pointing back to VLAN `110` & `120` via `<R1_TRANSIT_IP>`.)*
 
 ## Verification
-- Verified VLAN and trunk configurations on `SW1` and `SW2` via `show vlan brief` and `show interfaces trunk`.
-- Confirmed `PC1`, `PC2`, `PC3`, and `PC4` dynamically received IP addresses from their respective router DHCP pools.
-- Verified full cross-site and inter-VLAN connectivity by running successful `ping` tests between all clients.
+- `show vlan brief` / `show interfaces trunk` — Verified VLAN and trunk configurations on `SW1` and `SW2`.
+- `show ip dhcp binding` — Confirmed `PC1`, `PC2`, `PC3`, and `PC4` dynamically obtained IP addresses from their respective routers.
+- `show ip route` — Verified static routes (`S`) between Site 1 and Site 2.
+- Confirmed full cross-site and inter-VLAN connectivity via `ping` tests between all clients.
