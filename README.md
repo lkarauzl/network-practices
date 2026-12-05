@@ -6,7 +6,7 @@ This repository contains network topologies, routing/switching configurations, a
 
 | # | Lab / Topic | Technologies Used | Directory |
 | :-: | :--- | :--- | :--- |
-| 01 | **VLAN, DHCP & Web Security** | VLAN, Trunk, Router-on-a-Stick (`dot1Q`), DHCP Pool, HTTP Server, Extended ACL | [01-vlan-dhcp-acl](.01-vlan-dhcp-acl%20) |
+| 01 | **VLAN, DHCP & Web Security** | VLAN, Trunk, Router-on-a-Stick (`dot1Q`), DHCP Pool, HTTP Server, Extended ACL | [01-vlan-dhcp-acl](./01-vlan-dhcp-acl%20) |
 | 02 | **Multi-Subnet DHCP Server** | Multi-Subnet Router, DHCP Scope, `excluded-address`, Inter-Network Routing | [02-router-dhcp-exclude](./02-router-dhcp-exclude) |
 | 03 | **Inter-Network Static Routing** | Static Routing (`ip route`), `/30` Transit Links, 3-Router Topology | [03-static-routing](./03-static-routing) |
 | 04 | **IPv6 Static Routing** | `ipv6 unicast-routing`, IPv6 `/64` Addressing, `ipv6 route`, 3-Router Topology | [04-ipv6-static-routing](./04-ipv6-static-routing) |
