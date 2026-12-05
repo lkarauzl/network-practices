@@ -13,7 +13,9 @@ This repository contains network topologies, routing/switching configurations, a
 | 05 | **Multi-Site Router-on-a-Stick & DHCP** | VLANs (`110-140`), 802.1Q Trunk, Dual Router-on-a-Stick, DHCP Scopes, Inter-Router Routing | [05-roas-dhcp-static-routing](./05-roas-dhcp-static-routing) |
 | 06 | **Enterprise VLSM, Voice VLAN & DHCP Relay** | VLSM, Voice VLAN (`120`), L3 Switch SVI (`ip routing`), `ip helper-address`, `no switchport`, Static/Default Routing | [06-vlsm-enterprise-dhcp-relay](./06-vlsm-enterprise-dhcp-relay) |
 | 07 | **Single-Area OSPF Routing** | Dynamic Routing, OSPF (`Process 1`, `Area 0`), Wildcard Masks, Serial WAN Links | [07-ospf-single-area](./07-ospf-single-area) |
-| 08 | *(Next Lab)* | *Coming soon...* | - |
+| 08 | **Layer 2 & Layer 3 EtherChannel (LACP)** | LACP (`802.3ad`), L2 Port-Channel Trunking, Full-Mesh Switching, L3 Routed EtherChannel (`no switchport`) | [08-etherchannel-l2-l3-lacp](./08-etherchannel-l2-l3-lacp) |
+| 09 | **HSRP Gateway Redundancy** | FHRP, HSRP (`standby`), Virtual Gateway IP, Priority & Preemption, Failover Testing | [09-hsrp-gateway-redundancy](./09-hsrp-gateway-redundancy) |
+| 10 | *(Next Lab)* | *Coming soon...* | - |
 ## Repository Structure
 
 Each lab directory includes:
