@@ -12,7 +12,8 @@ This repository contains network topologies, routing/switching configurations, a
 | 04 | **IPv6 Static Routing** | `ipv6 unicast-routing`, IPv6 `/64` Addressing, `ipv6 route`, 3-Router Topology | [04-ipv6-static-routing](./04-ipv6-static-routing) |
 | 05 | **Multi-Site Router-on-a-Stick & DHCP** | VLANs (`110-140`), 802.1Q Trunk, Dual Router-on-a-Stick, DHCP Scopes, Inter-Router Routing | [05-roas-dhcp-static-routing](./05-roas-dhcp-static-routing) |
 | 06 | **Enterprise VLSM, Voice VLAN & DHCP Relay** | VLSM, Voice VLAN (`120`), L3 Switch SVI (`ip routing`), `ip helper-address`, `no switchport`, Static/Default Routing | [06-vlsm-enterprise-dhcp-relay](./06-vlsm-enterprise-dhcp-relay) |
-| 07 | *(Next Lab)* | *Coming soon...* | - |
+| 07 | **Single-Area OSPF Routing** | Dynamic Routing, OSPF (`Process 1`, `Area 0`), Wildcard Masks, Serial WAN Links | [07-ospf-single-area](./07-ospf-single-area) |
+| 08 | *(Next Lab)* | *Coming soon...* | - |
 ## Repository Structure
 
 Each lab directory includes:
