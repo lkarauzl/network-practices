@@ -15,7 +15,8 @@ This repository contains network topologies, routing/switching configurations, a
 | 07 | **Single-Area OSPF Routing** | Dynamic Routing, OSPF (`Process 1`, `Area 0`), Wildcard Masks, Serial WAN Links | [07-ospf-single-area](./07-ospf-single-area) |
 | 08 | **Layer 2 & Layer 3 EtherChannel (LACP)** | LACP (`802.3ad`), L2 Port-Channel Trunking, Full-Mesh Switching, L3 Routed EtherChannel (`no switchport`) | [08-etherchannel-l2-l3-lacp](./08-etherchannel-l2-l3-lacp) |
 | 09 | **HSRP Gateway Redundancy** | FHRP, HSRP (`standby`), Virtual Gateway IP, Priority & Preemption, Failover Testing | [09-hsrp-gateway-redundancy](./09-hsrp-gateway-redundancy) |
-| 10 | *(Next Lab)* | *Coming soon...* | - |
+| 10 | **Enterprise Network Design** | Multi-Area OSPF (ABR), Static Redistribution, L2 EtherChannel, DHCP Relay, PAT, Port Forwarding, Extended ACLs | [10-enterprise-multi-area-ospf-nat-acl](./10-enterprise-multi-area-ospf-nat-acl) |
+| 11 | *(Next Lab)* | *Coming soon...* | - |
 ## Repository Structure
 
 Each lab directory includes:
