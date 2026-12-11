@@ -18,7 +18,7 @@ Design and implement an end-to-end enterprise network topology in Cisco Packet T
 
 ## Topology
 
-![Network Topology](./topology.jpg)
+![Network Topology](./topology.png)
 
 ## Addressing Plan
 
