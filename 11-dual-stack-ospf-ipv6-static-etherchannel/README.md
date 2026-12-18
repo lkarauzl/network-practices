@@ -1,6 +1,6 @@
 # Lab 11: Dual-Stack Network Design (L2/L3 EtherChannel, OSPFv2, IPv6 Static Routing, DHCPv4 & SLAAC EUI-64)
 
-![Topology](./topology.jpg)
+![Topology](./topology.png)
 
 ## Objective
 
