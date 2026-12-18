@@ -16,7 +16,8 @@ This repository contains network topologies, routing/switching configurations, a
 | 08 | **Layer 2 & Layer 3 EtherChannel (LACP)** | LACP (`802.3ad`), L2 Port-Channel Trunking, Full-Mesh Switching, L3 Routed EtherChannel (`no switchport`) | [08-etherchannel-l2-l3-lacp](./08-etherchannel-l2-l3-lacp) |
 | 09 | **HSRP Gateway Redundancy** | FHRP, HSRP (`standby`), Virtual Gateway IP, Priority & Preemption, Failover Testing | [09-hsrp-gateway-redundancy](./09-hsrp-gateway-redundancy) |
 | 10 | **Enterprise Network Design** | Multi-Area OSPF (ABR), Static Redistribution, L2 EtherChannel, DHCP Relay, PAT, Port Forwarding, Extended ACLs | [10-enterprise-multi-area-ospf-nat-acl](./10-enterprise-multi-area-ospf-nat-acl) |
-| 11 | *(Next Lab)* | *Coming soon...* | - |
+| 11 | **Dual-Stack Network Design** | L2/L3 EtherChannel, OSPFv2 (Area 0), IPv6 Static Routing, DHCPv4, SLAAC (EUI-64) | [11-dual-stack-ospf-ipv6-static-etherchannel](./11-dual-stack-ospf-ipv6-static-etherchannel) |
+| 12 | *(Next Lab)* | *Coming soon...* | - |
 ## Repository Structure
 
 Each lab directory includes:
