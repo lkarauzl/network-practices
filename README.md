@@ -17,7 +17,8 @@ This repository contains network topologies, routing/switching configurations, a
 | 09 | **HSRP Gateway Redundancy** | FHRP, HSRP (`standby`), Virtual Gateway IP, Priority & Preemption, Failover Testing | [09-hsrp-gateway-redundancy](./09-hsrp-gateway-redundancy) |
 | 10 | **Enterprise Network Design** | Multi-Area OSPF (ABR), Static Redistribution, L2 EtherChannel, DHCP Relay, PAT, Port Forwarding, Extended ACLs | [10-enterprise-multi-area-ospf-nat-acl](./10-enterprise-multi-area-ospf-nat-acl) |
 | 11 | **Dual-Stack Network Design** | L2/L3 EtherChannel, OSPFv2 (Area 0), IPv6 Static Routing, DHCPv4, SLAAC (EUI-64) | [11-dual-stack-ospf-ipv6-static-etherchannel](./11-dual-stack-ospf-ipv6-static-etherchannel) |
-| 12 | *(Next Lab)* | *Coming soon...* | - |
+| 12 | **Full-Mesh Enterprise Campus Network** | Full-Mesh Core, Multi-Area OSPF, HSRP, STP Root, LACP EtherChannel, Voice VLAN, Port-Security, Central DHCP Relay, Dual-Stack IPv6 (EUI-64), VTY ACLs | [12-enterprise-full-mesh-ospf-hsrp-ipv6-security](./12-enterprise-full-mesh-ospf-hsrp-ipv6-security) |
+| 13 | *(Next Lab)* | *Coming soon...* | - |
 ## Repository Structure
 
 Each lab directory includes:
